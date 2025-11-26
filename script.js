@@ -1,49 +1,58 @@
-// 1. Simulação dos Dados (JSON)
-const userData = {
-    name: "Seu Nome",
-    bio: "Desenvolvedor Full Stack | HTML, CSS, JS, Node",
-    avatar: "https://github.com/github.png", // Exemplo: usando avatar do GitHub
-    links: [
-        { title: "Meu Portfólio", url: "https://seusite.com" },
-        { title: "LinkedIn", url: "https://linkedin.com" },
-        { title: "GitHub", url: "https://github.com" },
-        { title: "Instagram", url: "https://instagram.com" },
-        { title: "Baixar Currículo", url: "#" }
-    ]
-};
-
-// 2. Selecionando elementos do DOM
+// Elementos do DOM
 const profileImg = document.getElementById('profile-img');
 const userName = document.getElementById('user-name');
-const userBio = document.getElementById('user-bio');
+const userDescription = document.getElementById('user-description');
 const linksList = document.getElementById('links-list');
+const socialList = document.getElementById('social-links');
 
-// 3. Função para renderizar os dados na tela
-function renderPage() {
-    // Atualiza Perfil
-    profileImg.src = userData.avatar;
-    userName.textContent = userData.name;
-    userBio.textContent = userData.bio;
+async function loadData() {
+    try {
+        const response = await fetch('dados.json');
+        const data = await response.json();
+        renderPage(data);
+    } catch (error) {
+        console.error('Erro:', error);
+    }
+}
 
-    // Atualiza Links (Loop)
-    // Para cada item no array 'links', criamos um elemento HTML
-    userData.links.forEach(link => {
-        // Criar o elemento 'a'
-        const linkElement = document.createElement('a');
+function renderPage(data) {
+    // 1. Dados Pessoais
+    profileImg.src = data.avatar;
+    userName.textContent = data.name;
+    userDescription.textContent = data.description;
+
+    // 2. Renderizar Links Principais (Botões)
+    data.links.forEach(link => {
+        const a = document.createElement('a');
+        a.href = link.url;
+        a.classList.add('link-btn');
+        a.target = '_blank';
         
-        // Adicionar classes e atributos
-        linkElement.classList.add('link-btn');
-        linkElement.href = link.url;
-        linkElement.target = "_blank"; // Abrir em nova aba
-        linkElement.textContent = link.title;
+        // Adiciona texto
+        a.textContent = link.title;
+        
+        linksList.appendChild(a);
+    });
 
-        // Inserir na div pai
-        linksList.appendChild(linkElement);
+    // 3. Renderizar Social Links (Ícones)
+    data.socialLinks.forEach(social => {
+        const a = document.createElement('a');
+        a.href = social.url;
+        a.classList.add('social-btn'); // Classe CSS diferente para os ícones
+        a.target = '_blank';
+        a.setAttribute('aria-label', social.platform); // Acessibilidade
+
+        // Cria o elemento do ícone (<i>) baseado na classe do FontAwesome vinda do JSON
+        const i = document.createElement('i');
+        // O json traz algo como "fa-brands fa-github". Vamos aplicar isso.
+        i.className = social.icon; 
+
+        a.appendChild(i);
+        socialList.appendChild(a);
     });
 }
 
-// 4. Inicializar
-renderPage();
+loadData();
 
 // 5. Lógica do Dark Mode
 const themeToggleBtn = document.getElementById('theme-toggle');

@@ -53,6 +53,40 @@ body {
     opacity: 0.8;
 }
 
+/* Estilo container dos ícones sociais */
+.social-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* Espaço entre os ícones */
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+/* Estilo do botão do ícone social */
+.social-btn {
+    color: var(--text-color);
+    font-size: 1.5rem; /* Tamanho do ícone */
+    text-decoration: none;
+    transition: transform 0.2s, color 0.2s;
+    
+    /* Opcional: Círculo em volta */
+    /* background: var(--card-bg); */
+    /* padding: 10px; */
+    /* border-radius: 50%; */
+}
+
+.social-btn:hover {
+    color: var(--primary-color);
+    transform: scale(1.2); /* Aumenta levemente ao passar o mouse */
+}
+
+/* Ajuste fino para os botões principais não ficarem colados */
+.links-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
 /* Estilos dos Links */
 .link-btn {
     display: flex; /* Flexbox para alinhar texto/ícone se houver */
