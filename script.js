@@ -18,7 +18,22 @@ async function loadData() {
 function renderPage(data) {
     // 1. Dados Pessoais
     profileImg.src = data.avatar;
-    userName.textContent = data.name;
+
+    // --- Lógica para Negrito no Sobrenome ---
+    if (data.name) {
+        const nameArray = data.name.split(' ');
+        const lastName = nameArray.pop(); // Pega o último
+        const firstNames = nameArray.join(' '); // Junta o resto
+        
+        // Se houver apenas um nome, exibe só ele em negrito, senão faz a mistura
+        if(firstNames.length > 0) {
+            userName.innerHTML = `${firstNames} <strong>${lastName}</strong>`;
+        } else {
+            userName.innerHTML = `<strong>${lastName}</strong>`;
+        }
+    }
+    // ----------------------------------------
+
     userDescription.textContent = data.description;
 
     // 2. Renderizar Links Principais (Botões)
@@ -27,10 +42,7 @@ function renderPage(data) {
         a.href = link.url;
         a.classList.add('link-btn');
         a.target = '_blank';
-        
-        // Adiciona texto
         a.textContent = link.title;
-        
         linksList.appendChild(a);
     });
 
@@ -38,13 +50,11 @@ function renderPage(data) {
     data.socialLinks.forEach(social => {
         const a = document.createElement('a');
         a.href = social.url;
-        a.classList.add('social-btn'); // Classe CSS diferente para os ícones
+        a.classList.add('social-btn');
         a.target = '_blank';
-        a.setAttribute('aria-label', social.platform); // Acessibilidade
+        a.setAttribute('aria-label', social.platform);
 
-        // Cria o elemento do ícone (<i>) baseado na classe do FontAwesome vinda do JSON
         const i = document.createElement('i');
-        // O json traz algo como "fa-brands fa-github". Vamos aplicar isso.
         i.className = social.icon; 
 
         a.appendChild(i);
@@ -58,26 +68,21 @@ loadData();
 const themeToggleBtn = document.getElementById('theme-toggle');
 const body = document.body;
 
-// Verifica se o usuário já tinha escolhido um tema antes
 const currentTheme = localStorage.getItem('theme');
 
-// Se tiver salvo "dark", aplica a classe e muda o ícone
 if (currentTheme === 'dark') {
     body.classList.add('dark-mode');
-    themeToggleBtn.textContent = '☀️'; // Muda para sol
+    themeToggleBtn.textContent = '☀️';
 }
 
-// Evento de Clique no Botão
 themeToggleBtn.addEventListener('click', () => {
-    // 1. Alterna a classe no body
     body.classList.toggle('dark-mode');
 
-    // 2. Verifica se a classe foi adicionada para definir o tema
     if (body.classList.contains('dark-mode')) {
         themeToggleBtn.textContent = '☀️';
-        localStorage.setItem('theme', 'dark'); // Salva na memória
+        localStorage.setItem('theme', 'dark');
     } else {
         themeToggleBtn.textContent = '🌙';
-        localStorage.setItem('theme', 'light'); // Salva na memória
+        localStorage.setItem('theme', 'light');
     }
 });

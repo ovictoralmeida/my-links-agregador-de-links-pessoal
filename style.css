@@ -25,7 +25,7 @@ body {
 
 .container {
     width: 100%;
-    max-width: 400px; /* Limite largura estilo mobile */
+    max-width: 400px;
     text-align: center;
 }
 
@@ -43,10 +43,19 @@ body {
     margin-bottom: 10px;
 }
 
+/* --- ATUALIZAÇÃO NO NOME --- */
 .profile h1 {
-    font-size: 1.2rem;
-    font-weight: 600;
+    font-size: 1.5rem;
+    font-weight: 400; /* Peso normal para o primeiro nome */
+    margin-bottom: 5px;
+    color: var(--text-color);
 }
+
+.profile h1 strong {
+    font-weight: 700; /* Peso negrito para o sobrenome */
+    color: var(--primary-color); /* Destaque em azul (opcional) */
+}
+/* --------------------------- */
 
 .profile p {
     font-size: 0.9rem;
@@ -57,7 +66,7 @@ body {
 .social-container {
     display: flex;
     justify-content: center;
-    gap: 15px; /* Espaço entre os ícones */
+    gap: 15px;
     margin-top: 15px;
     margin-bottom: 25px;
 }
@@ -65,38 +74,33 @@ body {
 /* Estilo do botão do ícone social */
 .social-btn {
     color: var(--text-color);
-    font-size: 1.5rem; /* Tamanho do ícone */
+    font-size: 1.5rem;
     text-decoration: none;
     transition: transform 0.2s, color 0.2s;
-    
-    /* Opcional: Círculo em volta */
-    /* background: var(--card-bg); */
-    /* padding: 10px; */
-    /* border-radius: 50%; */
 }
 
 .social-btn:hover {
     color: var(--primary-color);
-    transform: scale(1.2); /* Aumenta levemente ao passar o mouse */
+    transform: scale(1.2);
 }
 
-/* Ajuste fino para os botões principais não ficarem colados */
+/* Ajuste fino para os botões principais */
 .links-container {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 15px; /* Controla o espaço entre os botões aqui */
 }
 
 /* Estilos dos Links */
 .link-btn {
-    display: flex; /* Flexbox para alinhar texto/ícone se houver */
+    display: flex;
     justify-content: center;
     align-items: center;
     background-color: var(--card-bg);
     color: var(--text-color);
     text-decoration: none;
     padding: 15px;
-    margin-bottom: 15px;
+    /* margin-bottom removido pois usamos o gap do container acima */
     border-radius: 8px;
     font-weight: 600;
     box-shadow: 0 4px 6px rgba(0,0,0,0.05);
@@ -117,12 +121,11 @@ footer {
 }
 
 /* --- Classe do Modo Escuro --- */
-/* Quando o body tiver a classe "dark-mode", as variáveis mudam */
 body.dark-mode {
-    --bg-color: #121212;       /* Fundo quase preto */
-    --text-color: #f0f0f0;     /* Texto claro */
-    --card-bg: #1e1e1e;        /* Fundo dos cartões cinza escuro */
-    --primary-color: #4da3ff;  /* Azul mais claro para contraste */
+    --bg-color: #121212;
+    --text-color: #f0f0f0;
+    --card-bg: #1e1e1e;
+    --primary-color: #4da3ff;
     --hover-color: #3d8bdb;
 }
 
@@ -142,5 +145,5 @@ body.dark-mode {
 }
 
 .theme-btn:hover {
-    background-color: var(--bg-color); /* Efeito visual ao passar o mouse */
+    background-color: var(--bg-color);
 }
